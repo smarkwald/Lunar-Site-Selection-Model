@@ -1,0 +1,80 @@
+seed: 42
+device: auto
+preprocessing:
+  roi:
+    mode: camera_fixed_roi
+    group_by: terrain_position_side
+    unknown_camera: full_image
+    rois:
+      terrain=1;position=A;side=L:
+        mode: fixed_roi
+        x_min: 0.0
+        y_min: 0.19546052631578947
+        x_max: 1.0
+        y_max: 1.0
+      terrain=1;position=A;side=R:
+        mode: fixed_roi
+        x_min: 0.0
+        y_min: 0.0
+        x_max: 1.0
+        y_max: 1.0
+      terrain=1;position=B;side=L:
+        mode: fixed_roi
+        x_min: 0.10654958677685951
+        y_min: 0.03674342105263158
+        x_max: 0.9719628099173554
+        y_max: 0.2987828947368421
+      terrain=1;position=B;side=R:
+        mode: fixed_roi
+        x_min: 0.02855371900826446
+        y_min: 0.049078947368421055
+        x_max: 0.9027479338842975
+        y_max: 0.3061842105263158
+data:
+  root: data/prepared
+  image_dir: ../images
+  mask_dir: masks
+  manifest: manifest.csv
+  image_extensions:
+  - .png
+  resize:
+  - 512
+  - 320
+  image_scale: 4095.0
+  mean:
+  - 0.3
+  std:
+  - 0.25
+  ignore_index: 255
+  allowed_labels:
+  - 0
+  - 1
+  - 2
+  class_names:
+  - ground
+  - rock
+  - shadow
+  evaluation_split: val
+  num_workers: 0
+model:
+  in_channels: 1
+  out_channels: 3
+  base_channels: 16
+  depth: 4
+training:
+  batch_size: 8
+  epochs: 20
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  loss: multiclass_combined
+  dice_weight: 0.5
+  class_weights:
+  - 1.0
+  - 2.0
+  - 2.0
+  scheduler: cosine
+  mixed_precision: true
+  resume: null
+outputs:
+  checkpoint: outputs/training/latest.pt
+  history: outputs/training/history.json

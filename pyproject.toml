@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lunar-site-selection-model"
+version = "1.0.0"
+description = "Version 1 terrain segmentation and predictive uncertainty on NASA POLAR Terrain 1"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.4", "numpy>=1.24", "Pillow>=12", "PyYAML>=6", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
